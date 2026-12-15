@@ -47,13 +47,47 @@ We focus on Capital Bikeshare and add OLS, Ridge, Lasso, Gradient Boosting, and 
 
 ### 2.1 Dataset Description
 
+We use the [Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) from the UCI Machine Learning Repository, containing 17,379 hourly Capital Bikeshare records from Washington, D.C. (2011–2012), with no missing values.
+
+| Category | Variables |
+|---|---|
+| Response | Total hourly rentals (`cnt`) |
+| Calendar | Season, year, month, hour, holiday, weekday |
+| Weather | Temperature, perceived temperature, humidity, wind speed, weather condition |
+
 ### 2.2 Data Preprocessing
+
+We remove `casual` and `registered` to prevent target leakage (their sum equals `cnt`), `workingday` due to redundancy with weekday and holiday, and the record ID and date. Categorical variables are dummy-encoded with one reference level omitted, resulting in 52 predictors. For Ridge and Lasso, predictors are standardized within each CV fold.
 
 ### 2.3 Experimental Design and Evaluation Metrics
 
+All models use the same random 80/20 train/test split (`random_state=42`). Hyperparameters are selected using shuffled 5-fold cross-validation on the training set (`random_state=123`) to minimize mean validation MSE. The selected models are refitted on the full training set and evaluated on the held-out test set.
+
+| Metric | Description |
+|---|---|
+| MSE | Mean squared error |
+| RMSE | Root mean squared error (rentals per hour) |
+| MAE | Mean absolute error (rentals per hour) |
+| R² | Coefficient of determination |
+
 ### 2.4 Models and Hyperparameters
 
+OLS serves as the baseline without hyperparameter tuning. The remaining models are tuned using grid search, with Gradient Boosting and XGBoost sharing the same search grid for comparison.
+
+| Model | Hyperparameter Search Space |
+|---|---|
+| OLS | No tuning |
+| Ridge / Lasso | 101 logarithmically spaced penalties from 10⁻⁶ to 10⁴ |
+| Regression Tree | Up to 50 pruning penalties (`ccp_alpha`); a depth-3 tree is also fitted as a baseline |
+| Random Forest | `n_estimators`: 100, 400, 700, 1000; `max_depth`: 15, 25; `min_samples_leaf`: 1, 5; `max_features`: sqrt, 0.5 |
+| Gradient Boosting | `n_estimators`: 100, 400, 700, 1000; `learning_rate`: 0.001, 0.01, 0.1; `max_depth`: 1, 3, 5 |
+| XGBoost | Same search grid as Gradient Boosting |
+
+Random Forest is tuned separately for each feature set. Selected hyperparameters and their corresponding results are reported in Section 3.
+
 ### 2.5 Computing Environment
+
+The analysis uses Python 3.13 with NumPy, pandas, Matplotlib, statsmodels, scikit-learn, and XGBoost. XGBoost is configured to use CUDA for GPU acceleration. Package versions are specified in `requirements.txt`, and reproduction instructions are given in Section 7.
 
 ## 3. Results
 
