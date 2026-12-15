@@ -109,15 +109,16 @@ The analysis uses Python 3.13 with NumPy, pandas, Matplotlib, statsmodels, sciki
 
 ## 4. Discussion
 
-### 4.1 Key Findings and Interpretation
+### 4.1 Key Findings and Comparison with Existing Studies
 
-### 4.2 Comparison with Existing Approaches
-
-### 4.3 Limitations and Future Directions
+### 4.2 Limitations and Future Directions
 
 ## 5. Conclusion
 
 ## 6. References
+
+- [Sathishkumar and Cho (2020). A Rule-Based Model for Seoul Bike Sharing Demand Prediction Using Weather Data.](https://doi.org/10.1080/22797254.2020.1725789)
+- [UCI Machine Learning Repository. Bike Sharing Dataset.](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset)
 
 ## 7. Reproduction Instructions
 
