@@ -93,7 +93,11 @@ The analysis uses Python 3.13 with NumPy, pandas, Matplotlib, statsmodels, sciki
 
 ### 3.1 Ordinary Least Squares (OLS)
 
+The OLS model achieves a test MSE of 10,089.39, RMSE of 100.45, MAE of 74.11, and R² of 0.6814. Holding other predictors constant, demand peaks during commuting hours, with 316 more rentals at 8 AM and 383 more at 5 PM relative to midnight. Demand is higher on Fridays (+17) and Saturdays (+16) than on Sundays and drops on holidays (−26). Predicted demand is 86 rentals per hour higher in 2012 than in 2011. Higher temperatures are associated with greater demand, while humidity and wind speed have negative coefficients. Light rain or snow reduces predicted demand by 65 rentals per hour compared with clear or partly cloudy weather.
+
 ### 3.2 Ridge and Lasso Regression
+
+5-fold CV selects λ = 5.01 for Ridge and λ = 0.0079 for Lasso. Both models achieve a test RMSE of 100.44 and R² of 0.6814, nearly identical to OLS, so regularization offers little improvement over the baseline. Validation error remains stable for small penalties but increases as λ becomes large, suggesting underfitting, while Lasso retains all 52 predictors at the selected penalty.
 
 ### 3.3 Regression Trees
 
