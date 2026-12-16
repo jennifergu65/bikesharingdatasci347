@@ -109,7 +109,17 @@ The OLS model achieves a test MSE of 10,089.39, RMSE of 100.45, MAE of 74.11, an
 
 ### 3.7 Overall Model Performance Comparison
 
+Boosting models outperformed all of the other models, which confirms that more computation time should lead to a better reseult. Ensembles of trees are better than just a single tree, since the RF outperforms the single pruned tree. Shrinkage added little to the linear models, since they all performed relatively the same, so nonlinear patterns matter more. 
+
+<img width="1154" height="794" alt="DATASCI347 Final Project" src="https://github.com/user-attachments/assets/aeb6c666-ac21-42b5-be7a-d4dc6ccbe840" />
+
 ### 3.8 Feature Importance Comparison
+
+There were very similar feature importances between the RF and gradient boosting. Atemp was most important for both, and then hr_17, hr_18, yr, hum, temp, and hr_8 were all in both of the top positions. This could imply that our data has low sensitivity to dedcision tree architecture. 
+
+<img width="428" height="320" alt="DATASCI347 Final Project (1)" src="https://github.com/user-attachments/assets/77b80352-f048-4d0b-ad0a-12e617661032" />
+<img width="440" height="320" alt="DATASCI347 Final Project (2)" src="https://github.com/user-attachments/assets/015bf353-8f1d-4bf3-9013-694f5c59c190" />
+
 
 ## 4. Discussion
 
