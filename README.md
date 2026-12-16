@@ -187,4 +187,13 @@ Outputs are saved in the notebook. Figures and numerical results are also availa
 
 ### 8.1 Team Member Contributions
 
+- Sumaya Abdi: Implementation of Random Forest.
+- Caden Carver-Longley: Implementation of Gradient Boosting and XGBoost.
+- Jennifer Gu: Implementation of Regression Trees.
+- Eika Zhou: Implementation of OLS, Ridge/Lasso, and GitHub repository setup.
+
+All four authors contributed equally to the presentation, README documentation, and discussions on methodology and implementation throughout the project.
+
 ### 8.2 AI Usage Statement
+
+ChatGPT. Request: Suggest preprocessing methods, draft portions of the plotting code, help debug, and revise prose. Use: Dummy encoding, plotting code, and documentation. Check: We ran all code ourselves, inspected the outputs, and interpreted the results.
