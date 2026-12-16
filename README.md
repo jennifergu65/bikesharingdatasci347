@@ -111,7 +111,7 @@ Regular regression trees with max_depth = 3 (our baseline) achieved an MSE of 20
 
 ### 3.7 Overall Model Performance Comparison
 
-Boosting models outperformed all of the other models, which confirms that more computation time should lead to a better reseult. Ensembles of trees are better than just a single tree, since the RF outperforms the single pruned tree. Shrinkage added little to the linear models, since they all performed relatively the same, so nonlinear patterns matter more. 
+Boosting models outperformed all of the other models, which confirms that more computation time should lead to a better result. Ensembles of trees are better than just a single tree, since the RF outperforms the single pruned tree. Shrinkage added little to the linear models, since they all performed relatively the same, so nonlinear patterns matter more. 
 
 <img width="1154" height="794" alt="DATASCI347 Final Project" src="https://github.com/user-attachments/assets/aeb6c666-ac21-42b5-be7a-d4dc6ccbe840" />
 
@@ -127,9 +127,15 @@ There were very similar feature importances between the RF and gradient boosting
 
 ### 4.1 Key Findings and Comparison with Existing Studies
 
-We found that hour of the day (8am, 5pm, 6pm) and it being saturday were the most important calendar features. We also found that good temperature conditions increased bike demand. Comparing with a similar study done on bike sharing in Seoul, (Sathishkumar and Cho, 2020) we got similar results in that temperature and hour of the day were the most important predictors of bike demand. Our results, however, show specifically which hours of the day were most important. One other impoortant feature we found was the year; since our study only used data from 2011-2012, we are cautious to claim that year can be a generalizebale predictor of bike demand.  
+We found that hour of the day (8am, 5pm, 6pm) and it being Saturday were the most important calendar features. We also found that good temperature conditions increased bike demand. Comparing with a similar study done on bike sharing in Seoul, (Sathishkumar and Cho, 2020) we got similar results in that temperature and hour of the day were the most important predictors of bike demand. Our results, however, show specifically which hours of the day were most important. One other important feature we found was the year; since our study only used data from 2011-2012, we are cautious to claim that year can be a generalizable predictor of bike demand.  
 
 ### 4.2 Limitations and Future Directions
+
+Our study had three limitations and three future directions. First, we used random splitting and cross-validation, which mixed earlier and later hours. As a result, our analysis can't be used for future rental predictions. A potential future direction is using a chronological training/test split, and/or time-based cross-validation.
+
+Second, our data only covers bike rentals in Washington D.C. from 2011 to 2012. So, it may not generalize to other cities or recent trends. Future studies can evaluate models using data from more cities, and more recent time periods.
+
+Lastly, though the data covered the Washington D.C. area, there was no data collected on where exactly bikes were being used. Thus, we cannot make any conclusions on bike-station necessity in different D.C. locations. A future direction could be to track data on bike location. Specifically, two new variables could be added: (1) start location, and (2) destination.
 
 ## 5. Conclusion
 
