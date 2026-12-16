@@ -127,6 +127,8 @@ There were very similar feature importances between the RF and gradient boosting
 
 ### 4.1 Key Findings and Comparison with Existing Studies
 
+We found that hour of the day (8am, 5pm, 6pm) and it being saturday were the most important calendar features. We also found that good temperature conditions increased bike demand. Comparing with a similar study done on bike sharing in Seoul, (Sathishkumar and Cho, 2020) we got similar results in that temperature and hour of the day were the most important predictors of bike demand. Our results, however, show specifically which hours of the day were most important. One other impoortant feature we found was the year; since our study only used data from 2011-2012, we are cautious to claim that year can be a generalizebale predictor of bike demand.  
+
 ### 4.2 Limitations and Future Directions
 
 ## 5. Conclusion
