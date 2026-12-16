@@ -103,9 +103,9 @@ The OLS model achieves a test MSE of 10,089.39, RMSE of 100.45, MAE of 74.11, an
 
 ### 3.4 Random Forest
 
-### 3.5 Gradient Boosting
+### 3.5 & 3.6 Gradient Boosting and XGBoost
 
-### 3.6 XGBoost
+5-fold CV selects learning rate of 0.1, max depth of 5, and 1000 estimators for both models. Boosting had test RMSE of 52.88 and test R² of 0.911. The XGBoost had test RMSE of 53.02 and test R² of 0.911. Both of these models outperformed all of the other models, and compared almost identical to each other. This confirms that boosting works about the same as XGboost for smaller datasets. They are both less interpretable than other models, and they had much higher training time (around 30 miniutes compared to 15 minutes for the RF).
 
 ### 3.7 Overall Model Performance Comparison
 
