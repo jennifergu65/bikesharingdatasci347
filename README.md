@@ -101,6 +101,8 @@ The OLS model achieves a test MSE of 10,089.39, RMSE of 100.45, MAE of 74.11, an
 
 ### 3.3 Regression Trees
 
+Regular regression trees with max_depth = 3 (our baseline) achieved an MSE of 20,891.86, an RMSE of 144.54, an MAE of 112.57, and R² of 0.3402. After cost-complexity pruning, the pruned regression tree had an MSE of 7917.38, an RMSE of 88.98, an MAE of 59.01, and an R² of 0.7500. The ccp α, found using 5-fold cross validation, is 7.5921, and the tree depth is 29 with 378 leaves. The top indicator in the pruned tree is atemp (normalized feeling temperature in Celsius), and some other important indicators are hr_8 (8 AM), hr_17 (15 PM), and weekday_6 (Saturday), reflecting OLS results. Overall, the pruned tree performed better than the baseline regression tree, based on the error metrics.
+
 ### 3.4 Random Forest
 
 ### 3.5 & 3.6 Gradient Boosting and XGBoost
