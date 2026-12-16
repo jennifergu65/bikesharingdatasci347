@@ -127,7 +127,7 @@ There were very similar feature importances between the RF and gradient boosting
 
 ### 4.1 Key Findings and Comparison with Existing Studies
 
-We found that hour of the day (8am, 5pm, 6pm) and it being Saturday were the most important calendar features. We also found that good temperature conditions increased bike demand. Comparing with a similar study done on bike sharing in Seoul, (Sathishkumar and Cho, 2020) we got similar results in that temperature and hour of the day were the most important predictors of bike demand. Our results, however, show specifically which hours of the day were most important. One other important feature we found was the year; since our study only used data from 2011-2012, we are cautious to claim that year can be a generalizable predictor of bike demand.  
+We found that hour of the day (8 AM, 5 PM, 6 PM) and it being Saturday were the most important calendar features. We also found that good temperature conditions increased bike demand. Comparing with a similar study done on bike sharing in Seoul, (Sathishkumar and Cho, 2020) we got similar results in that temperature and hour of the day were the most important predictors of bike demand. Our results, however, show specifically which hours of the day were most important. One other important feature we found was the year; since our study only used data from 2011-2012, we are cautious to claim that year can be a generalizable predictor of bike demand.  
 
 ### 4.2 Limitations and Future Directions
 
@@ -138,6 +138,8 @@ Second, our data only covers bike rentals in Washington D.C. from 2011 to 2012. 
 Lastly, though the data covered the Washington D.C. area, there was no data collected on where exactly bikes were being used. Thus, we cannot make any conclusions on bike-station necessity in different D.C. locations. A future direction could be to track data on bike location. Specifically, two new variables could be added: (1) start location, and (2) destination.
 
 ## 5. Conclusion
+
+The goal of this study was to determine how much various calendar and weather factors affected hourly bike demand. We examined a dataset from the UC Irvine Machine Learning Repository, which was made up of Capital Bikeshare's data from 2011-2012 in the Washington D.C. Area. Throughout the project, we compared a total of 7 regression methods: ordinary least squares, ridge regression, lasso regression, regression trees, random forests, gradient boosting, and XGBoost. We found that boosting models performed the best, as they produced the best error metrics. Additionally, our results showed that rental bike demand was highest during rush hour periods (8 AM, 5 PM, and 6 PM) as well as during comfortable temperature conditions.
 
 ## 6. References
 
