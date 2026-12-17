@@ -4,7 +4,9 @@
 
 Sumaya Abdi, Caden Carver-Longley, Jennifer Gu, and Eika Zhou
 
-## Abstract
+## Abstract 
+
+Our project investigates how calendar and weather factors contribute to predicting hourly bike-sharing demand and whether their relative importance depends on the regression model used. The dataset used has 17,379 hourly Capital Bikeshare records from Washington, D.C. (2011-2012) obtained from the UCI Machine Learning Repository; we compare seven regression models under a standardized 80/20 train-test split and 5-fold cross-validation: Ordinary Least Squares (OLS), Ridge, Lasso, Regression Trees, Random Forest, Gradient Boosting, and XGBoost. Regularized linear models perform nearly identically to the OLS baseline (RMSE=100.44, R²=0.6814), indicating that shrinkage offers little gain over linear assumptions, whereas non-linear tree models yield substantial improvements. A pruned Regression Tree reduces RMSE to 88.98(R²=0.7500), and Random Forest further improves accuracy to an RMSE of 72.20 (R²=0.8354) when combining calendar and weather features-outperforming calendar-only(R² = 0.8000) and weather-only (R² =0.3144) subsets. Gradient Boosting (RMSE=52.88, R²=0.911) and XGBoost (RMSE=53.02, R²=0.911) achieve the strongest overall performance, though with higher computational cost and lower interpretability. Across models, perceived temperature (atemp), peak commuting hours (8 AM, 5 PM, and 6 PM), year-over-year growth (yr), humidity, temperature, and Saturday (weekday_6) consistently emerge as the primary drivers of demand, supporting fleet rebalancing and capacity planning efforts.
 
 ## 1. Introduction
 
@@ -104,7 +106,7 @@ The OLS model achieves a test MSE of 10,089.39, RMSE of 100.45, MAE of 74.11, an
 Regular regression trees with max_depth = 3 (our baseline) achieved an MSE of 20,891.86, an RMSE of 144.54, an MAE of 112.57, and R² of 0.3402. After cost-complexity pruning, the pruned regression tree had an MSE of 7917.38, an RMSE of 88.98, an MAE of 59.01, and an R² of 0.7500. The ccp α, found using 5-fold cross validation, is 7.5921, and the tree depth is 29 with 378 leaves. The top indicator in the pruned tree is atemp (normalized feeling temperature in Celsius), and some other important indicators are hr_8 (8 AM), hr_17 (15 PM), and weekday_6 (Saturday), reflecting OLS results. Overall, the pruned tree performed better than the baseline regression tree, based on the error metrics.
 
 ### 3.4 Random Forest
-The combined random forest model performed best (RMSE of 72.20, MAE of 47.54 and R^2 of 0.8354), outperforming Calendar alone(RMSE of 79.58 and R^2 of 0.8000) and weather alone (RMSE of 147.34 and R^2 of 0.3144). Cross-validation selected max_depth = 25, max_features = 0.5, min_samples_leaf = 1, and n_estimators = 150 for calendar and combined. Top predictors are atemp, hum, temp, yr, peak commute hours (hr_17, hr_18, hr_8), and weekday_6, improving substantially over the single pruned regression tree.
+The combined random forest model performed best (RMSE of 72.20, MAE of 47.54 and R² of 0.8354), outperforming Calendar alone(RMSE of 79.58 and R² of 0.8000) and weather alone (RMSE of 147.34 and R² of 0.3144). Cross-validation selected max_depth = 25, max_features = 0.5, min_samples_leaf = 1, and n_estimators = 150 for calendar and combined. Top predictors are atemp, hum, temp, yr, peak commute hours (hr_17, hr_18, hr_8), and weekday_6, improving substantially over the single pruned regression tree.
 
 ### 3.5 & 3.6 Gradient Boosting and XGBoost
 
